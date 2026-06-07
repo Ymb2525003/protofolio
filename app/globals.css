@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #020817;
+  --foreground: #f8fafc;
 }
 
 * {
@@ -17,10 +17,7 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.14), transparent 30rem),
-    radial-gradient(circle at 88% 10%, rgba(14, 165, 233, 0.12), transparent 28rem),
-    linear-gradient(180deg, #f8fafc 0%, #ffffff 45%, #f1f5f9 100%);
+  background: #020817;
   color: var(--foreground);
   font-family: var(--font-geist-sans), Inter, system-ui, sans-serif;
   letter-spacing: 0;
@@ -32,28 +29,98 @@ a {
 }
 
 ::selection {
-  background: rgba(79, 70, 229, 0.18);
-  color: #111827;
+  background: rgba(103, 232, 249, 0.22);
+  color: #f8fafc;
 }
 
-.tech-grid {
+.site-grid {
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, black 0%, transparent 75%);
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.aurora-ring {
-  animation: float-ring 8s ease-in-out infinite;
+.soft-vignette {
+  background:
+    radial-gradient(circle at 18% 14%, rgba(34, 211, 238, 0.13), transparent 31rem),
+    radial-gradient(circle at 76% 36%, rgba(79, 70, 229, 0.18), transparent 30rem),
+    radial-gradient(circle at 58% 68%, rgba(16, 185, 129, 0.08), transparent 30rem),
+    linear-gradient(180deg, rgba(2, 8, 23, 0.12), #020817 82%);
 }
 
-.aurora-ring:nth-child(2) {
-  animation-delay: -2.4s;
+.dashed-orbit {
+  pointer-events: none;
+  position: fixed;
+  z-index: -10;
+  border: 2px dashed rgba(34, 211, 238, 0.08);
+  border-radius: 9999px;
+  animation: drift-orbit 18s ease-in-out infinite;
 }
 
-.aurora-ring:nth-child(3) {
-  animation-delay: -4.8s;
+.dashed-orbit-one {
+  right: -15rem;
+  top: 5rem;
+  height: 31rem;
+  width: 56rem;
+}
+
+.dashed-orbit-two {
+  left: 47%;
+  top: 18rem;
+  height: 24rem;
+  width: 42rem;
+  animation-delay: -6s;
+}
+
+.dashed-orbit-three {
+  bottom: -6rem;
+  left: 54%;
+  height: 16rem;
+  width: 38rem;
+  animation-delay: -11s;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  animation: float-ring 9s ease-in-out infinite;
+}
+
+.hero-ring-one {
+  height: 21rem;
+  width: 21rem;
+}
+
+.hero-ring-two {
+  height: 29rem;
+  width: 29rem;
+  border-color: rgba(129, 140, 248, 0.16);
+  animation-delay: -3.5s;
+}
+
+.profile-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(103, 232, 249, 0.42), rgba(129, 140, 248, 0.18), transparent 60%);
+  opacity: 0.65;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(103, 232, 249, 0.09), transparent 42%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.project-card:hover::before {
+  opacity: 1;
 }
 
 .signal-line {
@@ -77,6 +144,17 @@ a {
   animation-delay: 0.36s;
 }
 
+.typing-line {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #67e8f9;
+  animation:
+    typing 4s steps(54, end) both,
+    caret 900ms steps(1, end) infinite;
+}
+
 @keyframes reveal-up {
   from {
     opacity: 0;
@@ -98,9 +176,34 @@ a {
   }
 }
 
+@keyframes drift-orbit {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2rem, 1rem, 0);
+  }
+}
+
 @keyframes signal-flow {
   to {
     stroke-dashoffset: -88;
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes caret {
+  50% {
+    border-color: transparent;
   }
 }
 
